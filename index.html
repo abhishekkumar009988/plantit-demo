@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Plantit Garden | OTP routing and UPI review</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--pine:#123d32;--green:#14664c;--ink:#153831;--dim:#47665d;--edge:#d5e3da;--mist:#f1f6f1;--lime:#e3f5b7;--paper:#fff;--cool:#d8eae2}
+*{box-sizing:border-box}
+body{background:var(--mist);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;margin:0}
+h1,h2,p,ul,dl,dd{margin:0}
+h1,h2{font-weight:650;letter-spacing:-.04em;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(29px,3.55vw,46px);margin-bottom:10px}
+h2{font-size:21px}
+p{color:var(--dim);max-width:70ch}
+a{color:inherit;text-underline-offset:4px}
+button,select{font:inherit;font-weight:600;color:inherit;background:none;border:1px solid transparent;cursor:pointer}
+button,a,select,input{touch-action:manipulation}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #cd611f;outline-offset:3px}
+header{background:var(--pine);color:white}
+.shell{max-width:1100px;margin:auto;padding-inline:30px}
+.top,.brand,.flex,nav,.actions,.meta,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,footer,.meta,.flex{justify-content:space-between}
+.top{min-height:76px;padding-block:14px}
+.brand{font-size:23px;font-weight:700;letter-spacing:-.05em;gap:9px}
+.brand svg{color:var(--lime);width:35px;height:35px}
+.top a{font-size:14px;color:#ecfff4;font-weight:600}
+main{padding-top:25px}
+nav{gap:6px;border-bottom:1px solid #c2d2c6;margin-bottom:29px}
+nav button{font-size:16px;font-weight:600;letter-spacing:-.02em;color:var(--dim);padding:10px 18px 14px;border-bottom:3px solid transparent}
+nav button[aria-pressed=true],nav button:hover{color:var(--green);border-bottom-color:currentColor}
+.panel{background:var(--paper);border:1px solid var(--edge);border-radius:21px;margin-top:22px;overflow:hidden}
+.rack{display:flex;justify-content:space-evenly;gap:8px;padding:29px 14px 23px;background:linear-gradient(135deg,#e1efdf,#ebf4ea 68%,#e5eddf)}
+.phone{display:grid;place-items:center;padding:4px 0;color:var(--pine);min-width:0;border:0;border-radius:13px}
+.glass{display:flex;flex-direction:column;align-items:center;position:relative;justify-content:space-between;padding:13px 0 12px;width:clamp(98px,11.4vw,127px);aspect-ratio:10/15.9;border:5px solid #214c42;border-radius:24px;background:#fffaf0;box-shadow:0 6px 0 #b6cabe;margin-bottom:15px;transition:transform .16s}
+.glass::before{content:"";width:22%;height:4px;background:#214c42;border-radius:12px;position:absolute;top:6px}
+.phone:hover .glass{transform:translateY(-4px)}
+.phone[data-state="Next up"] .glass{background:var(--lime);border-color:#126349;box-shadow:0 6px 0 #93b599}
+.phone[data-state="Limit hit"] .glass{background:#ffead6}
+.phone[data-state="Offline"] .glass{filter:grayscale(1);opacity:.76}
+.sim{font-size:12px;font-weight:650;margin-top:8px}
+.signal{position:absolute;right:10px;top:2px;font-size:8px}
+.phone strong{font-size:17px}
+.glass svg{width:82%;max-height:54%}
+.label{font-size:12px;line-height:1.3;background:#e3eee7;padding:4px 9px;border-radius:20px}
+[data-state="Next up"] .label{color:white;background:var(--green)}
+[data-state="Limit hit"] .label{background:#ffcfb8;color:#7d3510}
+.small{font-size:13px;color:var(--dim);font-weight:500}
+.pad{padding:23px 27px}
+.actions{gap:9px}
+.actions button,.outline,.main{font-size:14px;background:#fff;border:1px solid #bdcfc2;border-radius:10px;padding:11px 16px;color:var(--pine);font-weight:650}
+.actions .main,.main{background:var(--green);color:#fff;border-color:var(--green)}
+button.outline:hover:not(:disabled),.actions button:hover:not(:disabled){background:#edf5ed}
+button.main:hover:not(:disabled){background:#0b4a35}
+.actions .restart{margin-left:auto;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.status{color:var(--pine);margin-top:16px;font-weight:550;font-size:15px}
+.trace{border-top:1px solid var(--edge);padding:18px 27px 22px}
+.meta{font-size:15px;margin-bottom:12px}
+.meta span{color:var(--dim);font-size:14px}
+#recent{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0}
+#recent li{font-size:14px;white-space:pre;padding:6px 10px;border-radius:6px;background:#e4f4e6}
+#recent .hold{background:#ffe6ce;color:#79390d}
+footer{padding-block:20px 36px;font-size:13px;color:var(--dim)}
+form{margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.split>div+div{border-left:1px solid var(--edge);padding-left:32px}
+select{display:block;width:100%;min-width:0;padding:12px 9px;background:var(--mist);border-color:#c7dbce;border-radius:8px;margin:10px 0;font-size:15px}
+label{display:block;font-weight:600}
+dl>div{display:flex;align-items:center;justify-content:space-between;border-bottom:1px dashed var(--edge);padding:12px 0;gap:12px;font-size:15px}
+dt{color:var(--dim)}
+dd{font-weight:650}
+.verify{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:16px}
+input{accent-color:var(--green);height:19px;width:19px;margin:0;flex-shrink:0}
+#results{columns:2;column-gap:32px;list-style:none;padding:0;margin-top:12px}
+#results li{break-inside:avoid;border-bottom:1px solid var(--edge);padding:10px 0;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:710px){
+ .shell{padding-inline:17px}.brand{font-size:20px}.top{min-height:62px}nav{gap:0;margin-bottom:22px}nav button{padding:8px 10px 12px;font-size:14px}
+ .rack{gap:4px;padding:20px 8px}.glass{width:clamp(46px,15.65vw,95px);border-width:3px;border-radius:13px;padding:5px 0 7px;margin-bottom:12px}
+ .glass::before{height:3px;top:4px}.phone strong{font-size:14px}.sim,.label{font-size:clamp(9px,2.35vw,11px)}.label{padding:2px 3px}.signal{display:none}.small{font-size:11px}
+ .trace,.pad{padding:17px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .actions button{padding:10px 4px;font-size:13px}.actions .restart{margin:0}.status{font-size:14px}
+ .split{grid-template-columns:1fr;gap:20px}.split>div+div{border:0;padding:0}
+ #results{columns:1}.meta{gap:6px}.top a{font-size:13px}
+}
+@media(max-width:370px){.shell{padding-inline:10px}.phone strong{font-size:12px}.small{font-size:10px}nav button{font-size:13px;padding-inline:7px}.pad,.trace{padding:12px}}
+@media(prefers-reduced-motion:reduce){.glass{transition:none}.phone:hover .glass{transform:none}}
+</style>
+<script defer src="demo.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+ <g id="pot"><path d="M25 54h40l-6 23H31z" fill="#c56542"/><path d="M31 77h13V54H25z" fill="#e98656"/><rect x="21" y="50" width="48" height="9" rx="3" fill="#ef9962"/></g>
+ <g id="leaf"><path d="M0 0Q-29-1-28-22Q-4-25 0 0" fill="#1a7554"/><path d="M0 0Q-24-1-28-22Z" fill="#69aa59"/></g>
+ <g id="plant0"><path d="M45 54V16" stroke="#155542" stroke-width="3"/><use href="#leaf" x="45" y="47"/><use href="#leaf" transform="translate(45 44) scale(-1.1 1.1)"/><use href="#leaf" transform="translate(45 26) scale(.78 .78)"/><use href="#leaf" transform="translate(45 24) scale(-.8 .9)"/><use href="#pot"/></g>
+ <g id="plant1"><path d="M44 55Q34 29 46 7" stroke="#2c6746" stroke-width="3" fill="none"/><g fill="#247b55"><ellipse cx="29" cy="40" rx="16" ry="8" transform="rotate(24 29 40)"/><ellipse cx="53" cy="25" rx="15" ry="8" transform="rotate(-25 53 25)"/></g><g fill="#73aa49"><ellipse cx="57" cy="40" rx="16" ry="8" transform="rotate(-25 57 40)"/><ellipse cx="29" cy="23" rx="14" ry="8" transform="rotate(30 29 23)"/><ellipse cx="45" cy="10" rx="6" ry="9"/></g><use href="#pot"/></g>
+ <g id="plant2"><path d="M44 58Q14 34 16 11Q34 29 44 58M44 58Q72 47 76 10Q50 24 44 58" fill="#135a49"/><path d="M45 59Q27 24 46 0Q60 27 45 59" fill="#519953"/><path d="M45 58Q25 59 6 29Q36 34 45 58M45 58Q78 55 84 32Q56 33 45 58" fill="#86b557"/><use href="#pot"/></g>
+ <g id="plant3"><path d="M45 52Q49 22 42 9M45 56Q38 18 15 21M45 54Q54 13 75 18" stroke="#246446" stroke-width="3" fill="none"/><g fill="#72a83e"><circle cx="43" cy="16" r="14"/><circle cx="23" cy="23" r="13"/><circle cx="65" cy="22" r="14"/></g><g fill="#27825c"><circle cx="33" cy="31" r="14"/><circle cx="57" cy="29" r="14"/><circle cx="47" cy="17" r="11"/></g><use href="#pot"/></g>
+ <g id="plant4"><path d="M44 55Q41 21 54 6M44 55L32 20" stroke="#25624f" stroke-width="3"/><g fill="#32836b"><ellipse cx="29" cy="25" rx="9" ry="18" transform="rotate(-36 29 25)"/><ellipse cx="49" cy="17" rx="8" ry="16" transform="rotate(18 49 17)"/></g><g fill="#79ac73"><ellipse cx="60" cy="34" rx="10" ry="20" transform="rotate(46 60 34)"/><ellipse cx="30" cy="44" rx="8" ry="18" transform="rotate(-60 30 44)"/></g><use href="#pot"/></g>
+</defs></svg>
+<header><div class="shell top">
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M19 34V23C8 24 3 17 3 7c9 0 16 4 17 13C21 8 26 4 38 4c0 13-6 19-16 19v11z"/></svg>Plantit Garden</div>
+<a href="https://github.com/abhishekkumar009988/plantit-demo" target="_blank" rel="noopener noreferrer">View source ↗</a>
+</div></header>
+<main class="shell">
+<nav aria-label="Demo views"><button aria-pressed="true" data-panel="otp">OTP routing</button><button aria-pressed="false" data-panel="upi">UPI review</button><button aria-pressed="false" data-panel="tests">Checks</button></nav>
+<noscript>Enable JavaScript to run this simulation.</noscript>
+<section id="otp">
+<h1>Which phone gets the next request?</h1>
+<p>Each simulated SIM has one SMS left today. Requests go to the first available phone from left to right. Select a phone to take it offline or reconnect it.</p>
+<div class="panel">
+<div id="rack" class="rack" role="group" aria-label="Simulated phones in priority order"></div>
+<div class="pad">
+<div class="actions"><button id="one" class="main">Route one request</button><button id="six">Run six requests</button><button id="retry" disabled>Retry last</button><button id="newDay" class="restart">Reset day</button></div>
+<p class="status" role="status" id="routeMsg"></p>
+</div>
+<div class="trace"><div class="meta"><strong>Last six requests</strong><span id="tally"></span></div>
+<p id="idle">No requests yet.</p><ul id="recent"></ul></div>
+</div>
+</section>
+<section id="upi" hidden>
+<h1>Two orders, one price</h1>
+<p>Both orders cost ₹450. Compare the reference, payee and amount with a fictional bank entry. Each transfer ID (UTR) can settle only one order.</p>
+<div class="panel">
+<div class="pad split">
+<div><label for="order">Customer order</label><select id="order"><option value="0">Basil starter kit</option><option value="1">Fern starter kit</option></select>
+<dl><div><dt>Order reference</dt><dd id="ref"></dd></div><div><dt>Payee</dt><dd>Garden</dd></div><div><dt>Order total</dt><dd id="price"></dd></div></dl></div>
+<div><label for="scenario">Simulated bank credit</label><select id="scenario"><option value="match">Matching credit</option><option value="reference">Different order reference</option><option value="amount">Short by ₹1</option><option value="shop">Different payee</option><option value="repeat">Other order’s transfer ID</option></select>
+<dl><div><dt>Order reference</dt><dd id="bankRef"></dd></div><div><dt>Payee</dt><dd id="bankShop"></dd></div><div><dt>Credit</dt><dd id="bankValue"></dd></div><div><dt>Transfer ID (UTR)</dt><dd id="utr"></dd></div></dl></div>
+</div>
+<div class="trace">
+<label class="verify"><input type="checkbox" id="reviewed"> I reviewed this simulated credit.</label>
+<div class="actions"><button class="main" id="confirm">Check match</button><button id="clear">Reset orders</button><strong id="totals"></strong></div>
+<p class="status" role="status" id="paymentMsg"></p></div>
+</div>
+</section>
+<section id="tests" hidden>
+<h1>Check the rules</h1>
+<p>These checks use fresh examples and leave your session unchanged. They exercise the public simulation only.</p>
+<div class="panel pad"><div class="flex"><h2 id="checkStatus" role="status"></h2><button class="outline" id="again">Run again</button></div><ul id="results"></ul></div>
+</section>
+</main>
+<footer class="shell"><span>Simulation only. No real SMS, banking or login services.</span><span>Refresh to clear all activity.</span></footer>
+</body>
+</html>
